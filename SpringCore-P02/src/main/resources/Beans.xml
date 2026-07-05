@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:context="http://www.springframework.org/schema/context"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+        http://www.springframework.org/schema/beans/spring-beans.xsd
+        http://www.springframework.org/schema/context
+        http://www.springframework.org/schema/context/spring-context.xsd">
+    <bean id="engine" class="org.cfs.PetrolEngine"/>
+<!--
+    <bean id="dieselEng" class="org.cfs.DieselEngine"/>
+-->
+    <bean id="car" class="org.cfs.Car" autowire="byType"/>
+
+</beans>
+
+        <!--
+        bean id="car" class="org.cfs.Car" autowire="byName"/>
+        Here null pointer exception will come because in IDs we have petrol engine and diesel engine,
+        but the ID name should be engine as private engine engine variable is made and when IOC checks
+        by name, it will find for engine in the IDs, but there is no engine in the ID because there is
+        petrol engine and diesel engine, so it will give null pointer because there is no value named
+        as engine. So we cannot implement this kind of autowiring in singleton when we have two Java
+        classes to implement. So for this, whichever class we want to implement, whichever entity we
+        want to implement, their name we have to give as engine in the ID in bean and when we have to
+        implement other object, then there we have to give its name as engine in the bean. So we can
+        either implement only one of it in this.
+        <bean id="car" class="org.cfs.Car" autowire="byType"/>
+            SAME IN CASE of bytype it matches type and no type is same as engine
+            and same in counstructor so its better to remove it and then try
+            -->
